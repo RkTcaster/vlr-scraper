@@ -324,16 +324,16 @@
   "updated_at": "2026-11-22T13:16:37+00:00"
  },
  "vct_2027_emea_kickoff_-_türkiye_qualifier_playoffs/round_buy_vct_2027_emea_kickoff_-_türkiye_qualifier_playoffs.csv": {
-  "bytes": 969717,
-  "object": "vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs/round_buy_vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs.8ec80ffdf277.csv.gz",
-  "sha256": "8ec80ffdf2778ed692db2dd745245d4554ede7aa23d65116b26f54f81bb3847e",
-  "updated_at": "2026-11-30T16:42:19+00:00"
+  "bytes": 1282231,
+  "object": "vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs/round_buy_vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs.de0891913153.csv.gz",
+  "sha256": "de08919131532f8d70d9f979ce3a939a27b682e2868cfdb13c695245b36b1acc",
+  "updated_at": "2026-12-01T23:37:39+00:00"
  },
  "vct_2027_emea_kickoff_-_türkiye_qualifier_playoffs/round_events_vct_2027_emea_kickoff_-_türkiye_qualifier_playoffs.csv": {
-  "bytes": 842777,
-  "object": "vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs/round_events_vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs.4a7baff2994a.csv.gz",
-  "sha256": "4a7baff2994a1b5ad751e980fa0bbed7538857bffeb2cdcdcfcbe2b45595b5a6",
-  "updated_at": "2026-11-30T16:42:20+00:00"
+  "bytes": 1102532,
+  "object": "vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs/round_events_vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs.d71d9906a93e.csv.gz",
+  "sha256": "d71d9906a93e8ff3c286d5ef88b82f4c00cd0e7c9e6e1dddaff53d668ea1f953",
+  "updated_at": "2026-12-01T23:37:39+00:00"
  },
  "vct_2027_pacific_kickoff_-_oceania_qualifier/round_buy_vct_2027_pacific_kickoff_-_oceania_qualifier.csv": {
   "bytes": 5532268,
