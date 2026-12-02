@@ -1,10 +1,23 @@
 {
   "events": [
     {
-      "name": "VCT 2027: Pacific Kickoff - Korea Qualifier",
-      "url": "https://www.vlr.gg/event/matches/3211/vct-2027-pacific-kickoff-korea-qualifier/?series_id=all",
+      "name": "VCT 2027: Pacific Kickoff - Korea Qualifier (Open Day 1)",
+      "url": "https://www.vlr.gg/event/matches/3211/vct-2027-pacific-kickoff-korea-qualifier/?series_id=6150",
       "active": true,
       "format": "reduced",
+      "end_date": "2026-12-12"
+    },
+    {
+      "name": "VCT 2027: Pacific Kickoff - Korea Qualifier (Open Day 2)",
+      "url": "https://www.vlr.gg/event/matches/3211/vct-2027-pacific-kickoff-korea-qualifier/?series_id=6191",
+      "active": true,
+      "format": "reduced",
+      "end_date": "2026-12-12"
+    },
+    {
+      "name": "VCT 2027: Pacific Kickoff - Korea Qualifier Playoffs",
+      "url": "https://www.vlr.gg/event/matches/3211/vct-2027-pacific-kickoff-korea-qualifier/?series_id=6149",
+      "active": true,
       "end_date": "2026-12-12"
     },
     {
@@ -47,6 +60,12 @@
       "url": "https://www.vlr.gg/event/matches/3201/vct-2027-pacific-kickoff-vietnam-qualifier/?series_id=all",
       "active": true,
       "format": "reduced",
+      "end_date": "2026-12-12"
+    },
+    {
+      "name": "VCT 2027: Pacific Kickoff - Japan Qualifier",
+      "url": "https://www.vlr.gg/event/matches/3210/vct-2027-pacific-kickoff-japan-qualifier/?series_id=6147",
+      "active": true,
       "end_date": "2026-12-12"
     },
     {
