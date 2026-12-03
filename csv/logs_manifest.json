@@ -252,16 +252,16 @@
   "updated_at": "2026-11-16T13:27:26+00:00"
  },
  "vct_2027_america_kickoff_-_north_america_qualifier_playoffs/round_buy_vct_2027_america_kickoff_-_north_america_qualifier_playoffs.csv": {
-  "bytes": 2793403,
-  "object": "vct_2027_america_kickoff_-_north_america_qualifier_playoffs/round_buy_vct_2027_america_kickoff_-_north_america_qualifier_playoffs.3962b57f62ca.csv.gz",
-  "sha256": "3962b57f62ca3e386f654d9265d7933fa55908fe47cd1107ed502c391ac38368",
-  "updated_at": "2026-11-23T12:15:59+00:00"
+  "bytes": 3885512,
+  "object": "vct_2027_america_kickoff_-_north_america_qualifier_playoffs/round_buy_vct_2027_america_kickoff_-_north_america_qualifier_playoffs.6cdd23d84119.csv.gz",
+  "sha256": "6cdd23d841195050a4bdfe87328758c084a6c758ad57236b2a7eb7273fda057f",
+  "updated_at": "2026-12-03T04:46:38+00:00"
  },
  "vct_2027_america_kickoff_-_north_america_qualifier_playoffs/round_events_vct_2027_america_kickoff_-_north_america_qualifier_playoffs.csv": {
-  "bytes": 2401959,
-  "object": "vct_2027_america_kickoff_-_north_america_qualifier_playoffs/round_events_vct_2027_america_kickoff_-_north_america_qualifier_playoffs.231ccec06823.csv.gz",
-  "sha256": "231ccec068232367430f466a8ea3ae2d853d1173a830470c1b450094a44e5f7c",
-  "updated_at": "2026-11-23T12:15:59+00:00"
+  "bytes": 3318783,
+  "object": "vct_2027_america_kickoff_-_north_america_qualifier_playoffs/round_events_vct_2027_america_kickoff_-_north_america_qualifier_playoffs.de23b2750712.csv.gz",
+  "sha256": "de23b275071276760e28e032c068f28d51c9162283e3d56052f83ab03cc2df50",
+  "updated_at": "2026-12-03T04:46:38+00:00"
  },
  "vct_2027_emea_kickoff_-_europe_open_qualifier/round_buy_vct_2027_emea_kickoff_-_europe_open_qualifier.csv": {
   "bytes": 66307082,
@@ -324,16 +324,40 @@
   "updated_at": "2026-11-22T13:16:37+00:00"
  },
  "vct_2027_emea_kickoff_-_türkiye_qualifier_playoffs/round_buy_vct_2027_emea_kickoff_-_türkiye_qualifier_playoffs.csv": {
-  "bytes": 1282231,
-  "object": "vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs/round_buy_vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs.de0891913153.csv.gz",
-  "sha256": "de08919131532f8d70d9f979ce3a939a27b682e2868cfdb13c695245b36b1acc",
-  "updated_at": "2026-12-01T23:37:39+00:00"
+  "bytes": 1471974,
+  "object": "vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs/round_buy_vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs.307ec34e492d.csv.gz",
+  "sha256": "307ec34e492d1aced0be9ef08607e1d76066d1ff3e97dea43041dbf856781b9e",
+  "updated_at": "2026-12-03T04:46:39+00:00"
  },
  "vct_2027_emea_kickoff_-_türkiye_qualifier_playoffs/round_events_vct_2027_emea_kickoff_-_türkiye_qualifier_playoffs.csv": {
-  "bytes": 1102532,
-  "object": "vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs/round_events_vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs.d71d9906a93e.csv.gz",
-  "sha256": "d71d9906a93e8ff3c286d5ef88b82f4c00cd0e7c9e6e1dddaff53d668ea1f953",
-  "updated_at": "2026-12-01T23:37:39+00:00"
+  "bytes": 1259327,
+  "object": "vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs/round_events_vct_2027_emea_kickoff_-_turkiye_qualifier_playoffs.c12bca495378.csv.gz",
+  "sha256": "c12bca495378815f11ea246466bfe9064f4e18d10a682add44def64d0f8670b4",
+  "updated_at": "2026-12-03T04:46:39+00:00"
+ },
+ "vct_2027_pacific_kickoff_-_indonesia_qualifier/round_buy_vct_2027_pacific_kickoff_-_indonesia_qualifier.csv": {
+  "bytes": 548665,
+  "object": "vct_2027_pacific_kickoff_-_indonesia_qualifier/round_buy_vct_2027_pacific_kickoff_-_indonesia_qualifier.ddb59733ef93.csv.gz",
+  "sha256": "ddb59733ef931e8b886f4cf8fad6240d254b3c9b5fecb3ae4bb35f3d59d5ae4e",
+  "updated_at": "2026-12-03T04:46:39+00:00"
+ },
+ "vct_2027_pacific_kickoff_-_indonesia_qualifier/round_events_vct_2027_pacific_kickoff_-_indonesia_qualifier.csv": {
+  "bytes": 481604,
+  "object": "vct_2027_pacific_kickoff_-_indonesia_qualifier/round_events_vct_2027_pacific_kickoff_-_indonesia_qualifier.02d16809663f.csv.gz",
+  "sha256": "02d16809663f90a219615b9549e962174d5970f38f8a5e1fa7bceb8d4cfff289",
+  "updated_at": "2026-12-03T04:46:39+00:00"
+ },
+ "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_buy_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.csv": {
+  "bytes": 281270,
+  "object": "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_buy_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.41cab1c2bcfb.csv.gz",
+  "sha256": "41cab1c2bcfba872347dc08bce6bcb8c2b9cebe6591d95224d5f9a9573a7a319",
+  "updated_at": "2026-12-03T04:46:39+00:00"
+ },
+ "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_events_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.csv": {
+  "bytes": 242441,
+  "object": "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_events_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.a1920e04b877.csv.gz",
+  "sha256": "a1920e04b877657366639ef0bb738497ec2502ccee2b4ceb05f158eafe2f06d8",
+  "updated_at": "2026-12-03T04:46:39+00:00"
  },
  "vct_2027_pacific_kickoff_-_oceania_qualifier/round_buy_vct_2027_pacific_kickoff_-_oceania_qualifier.csv": {
   "bytes": 5532268,
