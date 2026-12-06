@@ -8,6 +8,7 @@ import time
 from vlr_pipeline.config import DEFAULT_MATCH_FORMAT
 from vlr_pipeline.fetch import soup_open
 from vlr_pipeline.parsers import (
+    drop_repeated_maps,
     get_basic_match_info,
     get_picks_bans,
     get_player_performance,
@@ -208,6 +209,9 @@ def process_match(url, folder="csv", encoding="utf-8"):
         purge_open_folder(soup, tournament, url, folder=folder)
 
         logger.info(f"processing: {url}")
+        dropped = drop_repeated_maps(soup)
+        if dropped:
+            logger.warning(f"mapa repetido en la serie (copia de vlr), descarto game_id {dropped}: {url}")
         # Round detail
         get_round_detail(
             soup=soup,
@@ -364,6 +368,7 @@ def backfill_logs(folder="csv", encoding="iso-8859-1", limit=None, tournament=No
         time.sleep(random.randint(1, 2))
         try:
             soup = soup_open(url)
+            drop_repeated_maps(soup)
             basic_match_info = get_basic_match_info(soup, url)
             purge_match_rows(
                 normalize_filename(basic_match_info["event"]), url, folder=folder, prefixes=LOGS_PREFIXES

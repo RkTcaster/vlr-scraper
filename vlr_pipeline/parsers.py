@@ -68,6 +68,34 @@ def game_was_played(map_div):
     return game.select_one("div.rnd-sq.mod-win") is not None
 
 
+def drop_repeated_maps(soup):
+    """Saca de la pagina los mapas jugados cuyo nombre repite el de un mapa anterior de la serie.
+
+    vlr a veces carga un mapa como copia de otro (794846: el mapa 3 "Abyss" es el mapa 1 entero,
+    misma duracion, marcador, rondas y stats, con otro data-game-id). Como map_id es
+    <series_id>-<mapa>, las filas de los dos chocan en todas las PK y el upload falla; en una
+    serie real un mapa no se repite. Se borran el div.vm-stats-game y el item del nav de ese
+    game_id, asi todos los parsers (overview, rondas, economy, logs) lo ignoran. Se aplica a cada
+    pagina bajada (overview, performance, economy): cada una trae su propio nav.
+
+    Returns:
+        list[str]: game_ids descartados
+    """
+    seen = set()
+    dropped = []
+    for game_id, map_name in played_game_ids(soup).items():
+        if map_name in seen:
+            dropped.append(game_id)
+        seen.add(map_name)
+    for game_id in dropped:
+        for node in soup.select(f'[data-game-id="{game_id}"]'):
+            if node.has_attr("class") and (
+                "vm-stats-game" in node["class"] or "vm-stats-gamesnav-item" in node["class"]
+            ):
+                node.decompose()
+    return dropped
+
+
 def get_basic_match_info(soup, url):
     """extract the basic match info from the vlr match page, used in other functions and for check the match status:
         ["team_a"
@@ -620,6 +648,7 @@ def get_player_performance(url, basic_match_info):
     url_performance = url + performance_tab
 
     soup_performance = soup_open(url_performance)
+    drop_repeated_maps(soup_performance)
 
     bo = int(basic_match_info["bo"])  # Could be not necesary to do this check
 
@@ -750,7 +779,9 @@ def get_team_economy(url, basic_match_info, soup=None):
 
     if soup is None:
         soup = soup_open(url)
+        drop_repeated_maps(soup)
     soup_economy = soup_open(economy_page)
+    drop_repeated_maps(soup_economy)
 
     # vlr cambio la solapa en 2026-10: grid de divs (vlr-rounds) en vez de tabla mod-econ
     if soup_economy.select_one(".vlr-rounds-row-col"):

@@ -1,7 +1,7 @@
 # Roadmap
 
 Estado del pipeline vlr.gg → `csv/` → `tables/` → Supabase → rktdata.ar.
-Última actualización: 2026-11-22.
+Última actualización: 2026-12-06.
 
 ## Hecho
 
@@ -353,6 +353,15 @@ Estado del pipeline vlr.gg → `csv/` → `tables/` → Supabase → rktdata.ar.
   `stage = closed_qualifier` (pedido de rviewer, `handoff/VLR_SCRAPER_EMEA_PLAYOFFS.md`).
 - `scraper.purge_open_folder` borra las filas del match de la carpeta del open al re-procesarlo: así se
   migraron 792549 y 792550 (MENA, ya scrapeados como open). `tests/test_stage_event.py`.
+
+### 2026-12-06: mapa repetido por vlr (794846)
+- El upload del 2026-12-06 falló en `team_economy`, `player_stats`, `player_performance` y `round_events` por PK
+  duplicada: vlr cargó el mapa 3 de 794846 (UW vs EL L, LATAM South Qualifier Playoffs) como copia del mapa 1
+  (Abyss, misma duración, rondas y stats) y los dos daban `map_id = 794846-Abyss`.
+- `parsers.drop_repeated_maps` descarta el mapa cuyo nombre repite uno anterior de la serie (overview,
+  performance y economy), con warning. 794846 re-scrapeado con 2 mapas; `tests/test_repeated_maps.py`.
+- [ ] Si vlr carga el mapa 3 real de 794846, forzar re-scrape.
+- Subregión `Japan` agregada a `lookups.subregion_names` (rviewer ya usa `Japan` para equipos).
 
 ## Pendiente
 

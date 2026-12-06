@@ -134,6 +134,11 @@ and compares with `tests/fixtures/expected/`; `test_lookups.py` fails when `csv/
   `rnd-sq mod-win`) drops them from `player_stats_` and from round_detail's map list; before that, an unplayed
   map *before* a played one gave its name to the played map's rounds (787286, 787408, 788432, 788465).
   `tables.drop_unplayed_maps` drops player_stats/performance rows whose `map_id` has no round_detail.
+- **Repeated maps (2026-12-06)** — vlr sometimes loads a map as a copy of an earlier one (794846: map 3 "Abyss"
+  = map 1, same duration, score, rounds and stats, different `data-game-id`). Both would get the same `map_id`
+  and break every PK on upload. `parsers.drop_repeated_maps` removes a played game whose map name already
+  appeared in the series (its `vm-stats-game` div and nav item), on the overview, performance and economy
+  pages, with a warning in `process_match`. If vlr later loads the real map, force a re-scrape of the series.
 - **New raw columns** — the `save_*` functions append through `save.append_dict_rows`, which rewrites an
   existing csv once (byte-safe, latin-1) adding any column the parser now produces, so a parser can gain a column
   without leaving appended rows misaligned under an old header. Add new columns at the **end** of the parser's

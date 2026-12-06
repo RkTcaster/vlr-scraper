@@ -228,16 +228,16 @@
   "updated_at": "2026-11-17T14:13:17+00:00"
  },
  "vct_2027_america_kickoff_-_latam_south_qualifier_playoffs/round_buy_vct_2027_america_kickoff_-_latam_south_qualifier_playoffs.csv": {
-  "bytes": 1874924,
-  "object": "vct_2027_america_kickoff_-_latam_south_qualifier_playoffs/round_buy_vct_2027_america_kickoff_-_latam_south_qualifier_playoffs.6a049e54d8fa.csv.gz",
-  "sha256": "6a049e54d8fa1646cf14c51fa0d47a605257508124dbed508bc8bca7303f04d2",
-  "updated_at": "2026-12-06T14:23:40+00:00"
+  "bytes": 1819721,
+  "object": "vct_2027_america_kickoff_-_latam_south_qualifier_playoffs/round_buy_vct_2027_america_kickoff_-_latam_south_qualifier_playoffs.47cbb8255154.csv.gz",
+  "sha256": "47cbb8255154d57fd5bfad17cee230699fc214de7e74defac510af5833a13692",
+  "updated_at": "2026-12-06T15:46:03+00:00"
  },
  "vct_2027_america_kickoff_-_latam_south_qualifier_playoffs/round_events_vct_2027_america_kickoff_-_latam_south_qualifier_playoffs.csv": {
-  "bytes": 1611422,
-  "object": "vct_2027_america_kickoff_-_latam_south_qualifier_playoffs/round_events_vct_2027_america_kickoff_-_latam_south_qualifier_playoffs.c2cd298a941f.csv.gz",
-  "sha256": "c2cd298a941f640707a650123d92227c10894c925f8a0dd4ec87e64710ad0138",
-  "updated_at": "2026-12-06T14:23:40+00:00"
+  "bytes": 1563900,
+  "object": "vct_2027_america_kickoff_-_latam_south_qualifier_playoffs/round_events_vct_2027_america_kickoff_-_latam_south_qualifier_playoffs.7aecfcb53bbc.csv.gz",
+  "sha256": "7aecfcb53bbce2c001a54e2bb379c9dca3fe173218c266ffa392c42f076780c8",
+  "updated_at": "2026-12-06T15:46:04+00:00"
  },
  "vct_2027_america_kickoff_-_north_america_open_qualifier/round_buy_vct_2027_america_kickoff_-_north_america_open_qualifier.csv": {
   "bytes": 57254087,
