@@ -23,6 +23,18 @@
   "sha256": "6881dd6d6c980283440ed96bfaf71caef89f010688b7ca8f4c7c677f39d7f4fc",
   "updated_at": "2026-11-15T11:58:37+00:00"
  },
+ "red_bull_home_ground_2026/round_buy_red_bull_home_ground_2026.csv": {
+  "bytes": 1402675,
+  "object": "red_bull_home_ground_2026/round_buy_red_bull_home_ground_2026.d67d01c3a449.csv.gz",
+  "sha256": "d67d01c3a44924484caf15c77fb6630b77f8e110f035f2b272af9dd0947f8e95",
+  "updated_at": "2026-12-11T21:46:59+00:00"
+ },
+ "red_bull_home_ground_2026/round_events_red_bull_home_ground_2026.csv": {
+  "bytes": 1229186,
+  "object": "red_bull_home_ground_2026/round_events_red_bull_home_ground_2026.862617676dab.csv.gz",
+  "sha256": "862617676dab3957a0e1387771046c6e1a931afc40ac54f4d8635927abba5f3b",
+  "updated_at": "2026-12-11T21:46:59+00:00"
+ },
  "valorant_champions_2026/round_buy_valorant_champions_2026.csv": {
   "bytes": 3525286,
   "object": "valorant_champions_2026/round_buy_valorant_champions_2026.25ad2a0e51bb.csv.gz",
@@ -360,16 +372,16 @@
   "updated_at": "2026-12-05T14:09:30+00:00"
  },
  "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_buy_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.csv": {
-  "bytes": 1430906,
-  "object": "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_buy_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.9d7dd4304676.csv.gz",
-  "sha256": "9d7dd4304676b4ab3b67613ab2c969eb1b162df892bcce5e2d7a96870c2d3a9d",
-  "updated_at": "2026-12-06T14:23:43+00:00"
+  "bytes": 1638804,
+  "object": "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_buy_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.2fdc1363a607.csv.gz",
+  "sha256": "2fdc1363a607fc9d61eea2e6203cb552fc9658dd5062a7854e0d356bcb57c0ff",
+  "updated_at": "2026-12-11T21:46:59+00:00"
  },
  "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_events_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.csv": {
-  "bytes": 1246278,
-  "object": "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_events_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.07a749673ac6.csv.gz",
-  "sha256": "07a749673ac6e53e8896d14cc3780cf715880df05bc5433d97615cb1da6ac6dc",
-  "updated_at": "2026-12-06T14:23:44+00:00"
+  "bytes": 1433036,
+  "object": "vct_2027_pacific_kickoff_-_japan_qualifier_playoffs/round_events_vct_2027_pacific_kickoff_-_japan_qualifier_playoffs.04896fa59873.csv.gz",
+  "sha256": "04896fa59873bdbcf850cb4f71b9650b0d3e03b1af5c2d35d100cba4daf5cef3",
+  "updated_at": "2026-12-11T21:47:00+00:00"
  },
  "vct_2027_pacific_kickoff_-_korea_qualifier_playoffs/round_buy_vct_2027_pacific_kickoff_-_korea_qualifier_playoffs.csv": {
   "bytes": 845778,
