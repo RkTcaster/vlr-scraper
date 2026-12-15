@@ -199,7 +199,9 @@ and compares with `tests/fixtures/expected/`; `test_lookups.py` fails when `csv/
 - **Tournament hierarchy** — `table_tournament` has `year` / `stage` / `subregion` for rviewer's
   Year → Region → Subregion → Tournament filter (`tournament_hierarchy` in `tables.py`, contract in
   `handoff/VLR_SCRAPER_TOURNAMENT_HIERARCHY.md`). They are parsed from `tour_id`; `stage` is a fixed set
-  (`STAGE_PATTERNS`), `subregion` only for qualifiers with chip texts from `lookups.subregion_names`. An unknown
+  (`STAGE_PATTERNS`), `subregion` only for qualifiers with chip texts from `lookups.subregion_names`;
+  multi-subregion stages (`MULTI_SUBREGION_STAGES`: LATAM Final, Last Chance, 2026-12-15) are `closed_qualifier`
+  with no subregion, and the Americas "Last Chance Qualifier" is not renamed to "... Playoffs" by `stage_event`. An unknown
   stage goes null and a new subregion goes Title Case, both with a warning — add it and tell rviewer. The csv owns
   these columns (upsert overwrites manual edits), so they must always be computed; empty cells go as NULL
   (`tournament` is in `upload.EMPTY_AS_NULL`). `table_teams.subregion` (2026-11-17) follows the same vocabulary:

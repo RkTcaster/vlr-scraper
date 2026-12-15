@@ -31,6 +31,8 @@ def stage_event(event, stage):
         stage.strip().lower() in CLOSED_STAGES
         and re.search(r"\bqualifier\b", name)
         and not re.search(r"\bplayoffs\b", name)
+        # "Last Chance Qualifier" (3180) es en si un closed de un solo stage: no lleva "Playoffs"
+        and not re.search(r"\blast chance\b", name)
     ):
         return f"{event} Playoffs"
     return event

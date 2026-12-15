@@ -19,6 +19,9 @@ MENA = "VCT 2027: EMEA Kickoff - MENA Qualifier"
     # Americas: el closed ya es un evento aparte que dice "Playoffs"
     ("VCT 2027: America Kickoff - North America Qualifier Playoffs", "Playoffs",
      "VCT 2027: America Kickoff - North America Qualifier Playoffs"),
+    # el Last Chance Qualifier de Americas ya es un closed aparte
+    ("VCT 2027: America Kickoff - Last Chance Qualifier", "Main Event",
+     "VCT 2027: America Kickoff - Last Chance Qualifier"),
     # un evento que no es qualifier no se toca
     ("VCT 2026: Pacific Stage 2", "Playoffs", "VCT 2026: Pacific Stage 2"),
     (MENA, None, MENA),

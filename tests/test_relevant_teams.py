@@ -100,3 +100,17 @@ def test_diff():
     assert [r[0] for r in result["entran"]] == ["24636"]
     assert [r[0] for r in result["salen"]] == ["999"]
     assert [r[0] for r in result["quedan"]] == ["24401"]
+
+
+def test_same_team_in_two_event_pages_is_not_an_error(tmp_path):
+    """El ganador de la LATAM Final figura en su pagina y en la del Kickoff: no es un id repetido."""
+    soup = BeautifulSoup(EVENT_HTML, "html.parser")
+    path = write_json(tmp_path, [
+        {"name": "KICKOFF", "event": "https://www.vlr.gg/event/3178/x"},
+        {"name": "LATAM FINAL", "event": "https://www.vlr.gg/event/3188/x",
+         "teams": [{"id": "24636", "name": "Team Solid"}]},
+    ])
+    _, groups = relevant_teams.load_groups(path, fetch=lambda url: soup)
+    errors, _ = relevant_teams.validate(groups, TEAMS)
+    assert errors == []
+    assert relevant_teams.selected_ids(groups) == ["120", "2355", "24636"]

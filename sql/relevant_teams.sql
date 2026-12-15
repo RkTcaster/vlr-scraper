@@ -1,5 +1,5 @@
 -- Generado por scripts/relevant_teams.py desde relevant_teams.json. No editar a mano.
--- VCT 2027 Kickoffs (Americas / EMEA): equipos de las closed qualifiers (Americas: todos los de los qualifier playoffs)
+-- VCT 2027 Kickoffs (Americas / EMEA / Pacific): equipos del Kickoff y los que todavia pelean cupo (LATAM Final y Last Chance)
 begin;
 
 update teams
@@ -8,57 +8,56 @@ set relevant = false;
 update teams
 set relevant = true
 where team_id_vlr in (
-  -- LATAM SOUTH
-  '24258',  -- EL L EL LEGADO
-  '20209',  -- UW University War
-  '24246',  -- ARG. ARG.MIX
-  '367',  -- 9ZG 9z Globant
-  -- LATAM NORTH
-  '23777',  -- LEON LEONS
-  '17252',  -- FUE FUEGO
-  '2131',  -- CHV Chivas Esports
-  '10376',  -- BBB Contra
-  -- BRAZIL
-  '24478',  -- SV SÓ TEM VELHO
-  '15072',  -- 2G 2Game Esports
-  '19265',  -- TSS Team Solid
-  '23141',  -- FX Fluxo W7M
-  '20741',  -- NXT Next
-  '18622',  -- ELV ELEVATE
-  '24496',  -- BRA2002 BRASIL2002
-  '24553',  -- MAFIA Mafiosos
-  -- NA QUALIFIER PLAYOFFS
-  '188',  -- C9 Cloud9
-  '427',  -- ENVY ENVY
+  -- AMERICAS KICKOFF
+  '120',  -- 100T 100 Thieves
+  '11058',  -- G2 G2 Esports
+  '2355',  -- KRÜ KRÜ Esports
+  '2359',  -- LEV LEVIATÁN
+  '6961',  -- LOUD LOUD
+  '7386',  -- MIBR MIBR
+  '1034',  -- NRG NRG
+  '2',  -- SEN Sentinels
   '9353',  -- SRB Shopify Rebellion Black
+  '15072',  -- 2G 2Game Esports
+  -- AMERICAS LATAM FINAL
+  '23777',  -- LEO LEONES
+  '367',  -- 9ZG 9z Globant
+  -- AMERICAS LAST CHANCE
   '5038',  -- YFP YFP
-  '23892',  -- OAF Oafs
-  '23815',  -- FAKE counterfeit
-  '23975',  -- WC Wildcard
-  '6985',  -- QOR QoR
-  -- EUROPE
-  '4616',  -- UCAM UCAM Esports Club
-  '14478',  -- SGE Eintracht Frankfurt
-  '17945',  -- MIR MIR
-  '11232',  -- JL Joblife
-  '21715',  -- NVJ Natus Vincere Junior
-  '7967',  -- MDR Mandatory
-  '14419',  -- GX GIANTX
-  '876',  -- EP Enterprise Esports
-  '23727',  -- AURA Aurora Gaming
-  '18494',  -- F9 F9 EICAR
-  '23693',  -- MPMT xXxMasterProMegaTeamxXx
-  '17177',  -- PXL Pixel Lumina
-  '5214',  -- CGN CGN Esports
+  '18622',  -- ELV ELEVATE
+  -- EMEA KICKOFF
+  '397',  -- BBL BBL Esports
+  '2593',  -- FNC FNATIC
+  '1184',  -- FUT FUT Esports
+  '12694',  -- M8 Gentle Mates
+  '8877',  -- KC Karmine Corp
+  '1001',  -- TH Team Heretics
+  '474',  -- TL Team Liquid
+  '2059',  -- VIT Team Vitality
   '14461',  -- BAR Barça eSports
-  '19391',  -- WIP WIP Esports
-  '18025',  -- MSA La Masia
-  -- MENA
-  '24602',  -- NO O No Org No Problem
-  '23069'  -- MIX Mix My Miks
+  '7967',  -- MDR Mandatory
+  '23069',  -- MMM Mix My Miks
+  '4572',  -- GS Galatasaray Esports
+  -- PACIFIC KICKOFF
+  '277',  -- Crazy Raccoon (no esta en teams)
+  '4050',  -- FS FULL SENSE
+  '23700',  -- GAM Esports (no esta en teams)
+  '17',  -- GEN Gen.G
+  '624',  -- PRX Paper Rex
+  '878',  -- RRQ Rex Regum Qeon
+  '14',  -- T1 T1
+  '5448',  -- ZETA ZETA DIVISION
+  '11229',  -- VL VARREL
+  '18299',  -- QTD QT DIG∞
+  '17167',  -- XIP Xipto Esports
+  -- PACIFIC LAST CHANCE
+  '22234',  -- MZN MeatZn
+  '17180',  -- RNTX Revenant XSpark
+  '21594',  -- KRN Kryon Esports
+  '623'  -- SP Sharper Esports
 );
 
 commit;
 
--- control: 42 filas esperadas (42 ids en la lista)
+-- control: 39 filas esperadas (41 ids en la lista)
 select team_id_vlr, team_id, name from teams where relevant = true order by team_id;

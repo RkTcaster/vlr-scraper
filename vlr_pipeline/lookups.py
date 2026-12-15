@@ -27,7 +27,10 @@ subregion_names = {
     "south asia": "South Asia",
     "oceania": "Oceania",
     "vietnam": "Vietnam",
-    "japan": "Japan",  # 2026-12-06, Pacific Kickoff 2027 Japan Qualifier Playoffs (avisar a rviewer)
+    "japan": "Japan",
+    # 2026-12-15: "Pacific Kickoff - SEA Qualifier Playoffs" (3207), el closed que junta SEA, Thailand,
+    # Indonesia y Vietnam (avisar a rviewer)
+    "sea": "Southeast Asia",  # 2026-12-06, Pacific Kickoff 2027 Japan Qualifier Playoffs (avisar a rviewer)
 }
 
 # Subregion fija de un equipo (team_id_vlr -> texto del chip), para los que no salen de un

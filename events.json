@@ -13,6 +13,14 @@
       "stage": "off_season"
     },
     {
+      "name": "Project Blender 2026",
+      "url": "https://www.vlr.gg/event/matches/3122/project-blender-2026/?series_id=6015",
+      "active": true,
+      "stage": "off_season",
+      "region": "emea",
+      "end_date": "2026-12-20"
+    },
+    {
       "name": "VCT 2027: Pacific Kickoff - Korea Qualifier (Open Day 1)",
       "url": "https://www.vlr.gg/event/matches/3211/vct-2027-pacific-kickoff-korea-qualifier/?series_id=6150",
       "active": true,
@@ -79,6 +87,44 @@
       "url": "https://www.vlr.gg/event/matches/3210/vct-2027-pacific-kickoff-japan-qualifier/?series_id=6147",
       "active": true,
       "end_date": "2026-12-12"
+    },
+    {
+      "name": "VCT 2027: America Kickoff - LATAM Final",
+      "url": "https://www.vlr.gg/event/matches/3188/vct-2027-america-kickoff-latam-final/?series_id=all",
+      "active": true,
+      "end_date": "2026-12-16"
+    },
+    {
+      "name": "VCT 2027: America Kickoff - Last Chance Qualifier",
+      "url": "https://www.vlr.gg/event/matches/3180/vct-2027-america-kickoff-last-chance-qualifier/?series_id=all",
+      "active": true,
+      "end_date": "2026-12-18"
+    },
+    {
+      "name": "VCT 2027: Pacific Kickoff - Last Chance",
+      "url": "https://www.vlr.gg/event/matches/3236/vct-2027-pacific-kickoff-last-chance/?series_id=all",
+      "active": true,
+      "end_date": "2026-12-19"
+    },
+    {
+      "name": "VCT 2027: Pacific Kickoff - SEA Qualifier Playoffs",
+      "url": "https://www.vlr.gg/event/matches/3207/vct-2027-pacific-kickoff-sea-qualifier-playoffs/?series_id=all",
+      "active": true,
+      "end_date": "2026-12-16"
+    },
+    {
+      "name": "VCT 2027: Pacific Kickoff - Southeast Asia Qualifier 2",
+      "url": "https://www.vlr.gg/event/matches/3208/vct-2027-pacific-kickoff-southeast-asia-qualifier-2/?series_id=all",
+      "active": true,
+      "format": "reduced",
+      "end_date": "2026-12-16"
+    },
+    {
+      "name": "VCT 2027: Pacific Kickoff - Thailand Qualifier 2",
+      "url": "https://www.vlr.gg/event/matches/3209/vct-2027-pacific-kickoff-thailand-qualifier-2/?series_id=all",
+      "active": true,
+      "format": "reduced",
+      "end_date": "2026-12-16"
     },
     {
       "name": "VCT 2027: EMEA Kickoff - Türkiye Qualifier",

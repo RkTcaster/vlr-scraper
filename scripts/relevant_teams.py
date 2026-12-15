@@ -100,7 +100,7 @@ def load_groups(path, fetch=None):
             if fetch is None:
                 from vlr_pipeline.fetch import soup_open as fetch
             event_teams, tbd = parse_event_teams(fetch(group["event"]))
-            teams += event_teams
+            teams += [dict(team, from_event=True) for team in event_teams]
         groups.append({"name": group["name"], "teams": teams, "tbd": tbd, "event": group.get("event")})
     return data, groups
 
@@ -123,9 +123,13 @@ def validate(groups, teams):
                 errors.append(f"{label}: id invalido (tiene que ser el numero de /team/<id>/ de vlr)")
                 continue
             if team_id in seen:
-                errors.append(f"{label}: id repetido (ya esta en {seen[team_id]})")
+                # Un equipo que gana una etapa (LATAM Final, Last Chance) aparece tambien en la pagina
+                # del torneo al que clasifica: entre paginas de eventos no es error. En listas manuales si.
+                first_group, first_from_event = seen[team_id]
+                if not (first_from_event or team.get("from_event")):
+                    errors.append(f"{label}: id repetido (ya esta en {first_group})")
                 continue
-            seen[team_id] = group["name"]
+            seen[team_id] = (group["name"], bool(team.get("from_event")))
             row = teams.get(team_id)
             if row is None:
                 warnings.append(f"{label}: no esta en teams (sin partidos cargados); el UPDATE no lo marca")

@@ -1,37 +1,29 @@
 {
-  "target": "VCT 2027 Kickoffs (Americas / EMEA): equipos de las closed qualifiers (Americas: todos los de los qualifier playoffs)",
+  "target": "VCT 2027 Kickoffs (Americas / EMEA / Pacific): equipos del Kickoff y los que todavia pelean cupo (LATAM Final y Last Chance)",
   "groups": [
     {
-      "name": "LATAM SOUTH",
-      "event": "https://www.vlr.gg/event/3185/vct-2027-america-kickoff-latam-south-qualifier-playoffs"
-    },
-    {
-      "name": "LATAM NORTH",
-      "event": "https://www.vlr.gg/event/3184/vct-2027-america-kickoff-latam-north-qualifier-playoffs"
-    },
-    {
-      "name": "BRAZIL",
-      "event": "https://www.vlr.gg/event/3183/vct-2027-america-kickoff-brazil-qualifier-playoffs"
-    },
-    {
-      "name": "NA QUALIFIER PLAYOFFS",
-      "event": "https://www.vlr.gg/event/3179/vct-2027-america-kickoff-north-america-qualifier-playoffs"
-    },
-    {
-      "name": "EUROPE",
-      "event": "https://www.vlr.gg/event/3233/vct-2027-emea-kickoff-europe-qualifier-playoffs/swiss-stage"
-    },
-    {
-      "name": "MENA",
-      "teams": [
-        {"id": "24602", "name": "No Org No Problem"},
-        {"id": "23069", "name": "Mix My Miks"}
-      ]
-    },
-    {
       "name": "AMERICAS KICKOFF",
-      "event": "https://www.vlr.gg/event/3178/vct-2027-americas-kickoff",
-      "active": false
+      "event": "https://www.vlr.gg/event/3178/vct-2027-americas-kickoff"
+    },
+    {
+      "name": "AMERICAS LATAM FINAL",
+      "event": "https://www.vlr.gg/event/3188/vct-2027-america-kickoff-latam-final"
+    },
+    {
+      "name": "AMERICAS LAST CHANCE",
+      "event": "https://www.vlr.gg/event/3180/vct-2027-america-kickoff-last-chance-qualifier"
+    },
+    {
+      "name": "EMEA KICKOFF",
+      "event": "https://www.vlr.gg/event/3176/vct-2027-emea-kickoff"
+    },
+    {
+      "name": "PACIFIC KICKOFF",
+      "event": "https://www.vlr.gg/event/3181/vct-2027-pacific-kickoff"
+    },
+    {
+      "name": "PACIFIC LAST CHANCE",
+      "event": "https://www.vlr.gg/event/3236/vct-2027-pacific-kickoff-last-chance"
     }
   ]
 }

@@ -151,11 +151,17 @@ def region_by_id(touranment_name, region):
 
 # Etapas de rviewer en orden de chequeo: los qualifiers primero (su nombre trae "kickoff") y
 # game changers antes que champions ("game_changers_2026_championship")
+# etapas que juntan equipos de varias subregiones: closed_qualifier sin subregion (y sin warning)
+MULTI_SUBREGION_STAGES = r"\blast chance\b|\blatam final\b"
+
 STAGE_PATTERNS = [
     ("closed_qualifier", r"\bclosed qualifier\b"),
     # vlr llama "Qualifier Playoffs" a los closed de Americas 2027 (NA 3179, Brazil 3183, LATAM 3184/3185);
     # los open dicen "Open Qualifier" y los que dicen solo "Qualifier" (MENA, Oceania...) siguen siendo open
     ("closed_qualifier", r"\bqualifier playoffs\b"),
+    # 2026-12-15: ultimas etapas antes del Kickoff 2027 (LATAM Final 3188, Last Chance 3180 / 3236). Van
+    # antes de "qualifier" y de "kickoff": "pacific kickoff - last chance" no es el kickoff
+    ("closed_qualifier", MULTI_SUBREGION_STAGES),
     ("open_qualifier", r"\bqualifier\b"),  # "open qualifier" y "europe qualifier" (2027)
     ("game_changers", r"\bgame changers\b"),
     ("ewc", r"\besports world cup\b"),
@@ -195,7 +201,7 @@ def tournament_hierarchy(tour_id, stage=None):
         logger.warning(f"tournament {tour_id}: stage desconocido (va null, avisar a rviewer)")
 
     subregion = None
-    if stage in ("open_qualifier", "closed_qualifier"):
+    if stage in ("open_qualifier", "closed_qualifier") and not re.search(MULTI_SUBREGION_STAGES, name):
         sub_match = re.search(r" - (.+?) (?:open |closed )?qualifier\b", name)
         if sub_match:
             raw = sub_match.group(1).strip()
