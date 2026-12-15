@@ -67,6 +67,8 @@ Day-to-day recipes (in Spanish) are in [COMMANDS.md](COMMANDS.md).
 | `format` | `full` (default) or `reduced` for qualifiers where vlr has no draft |
 | `end_date` | Optional. The event stops being scraped 3 days after this date, even if `active` |
 | `slots`, `relevant_teams` | Optional. Qualification slots and the teams holding them (`tournament_slots` table) |
+| `stage` | Optional. `off_season` for events outside the VCT circuit; overrides the stage parsed from the name |
+| `region` | Optional. `americas`, `emea`, `china`, `pacific` or `global`; overrides the region parsed from the name |
 
 ## How it works
 

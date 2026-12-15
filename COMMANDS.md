@@ -116,6 +116,19 @@ lo saltean aunque tenga `"active": true`. El log lo avisa (`end_date ... vencido
 `events.json` no se reescribe: para reactivar uno vencido, correr la fecha o sacar el `end_date`.
 Sin `end_date`, el evento depende solo de `active`. `scrape --all-events` ignora las dos cosas.
 
+## Torneos offseason (`stage`, `region`)
+
+Un evento fuera del circuito VCT (Red Bull Home Ground, etc.) se marca a mano en `events.json` con
+`"stage": "off_season"`: nunca se deduce del nombre. Si es regional y el nombre no dice la región, agregar
+`"region": "emea"` (o `americas`, `china`, `pacific`; sin `region` cae en `global` = `reg_4`). Los dos pisan lo que
+sale del nombre en `table_tournament` y se aplican aunque el evento esté inactivo o vencido, así que **no borrar el
+evento de `events.json`** cuando termina: el upsert volvería a dejar `stage` en null. No hace falta `--full`
+(`tournament` se sube entera en cada corrida).
+
+Los eventos jugados en China (Radiant International Invitational 2026) llegan incompletos: solo overview (sin
+performance, economy ni logs; rating, KAST, HS% y split T/CT vacíos, que llegan NULL a `player_stats`) y Bo1 sin
+draft. Se scrapean igual, como un evento normal (`format` full si alguna serie trae draft).
+
 ## Equipos relevantes (`teams.relevant`)
 
 Relevantes = los que van a jugar el próximo torneo importante (en qualifiers, los que avanzan). Se editan en

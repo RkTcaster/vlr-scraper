@@ -3,7 +3,14 @@
     {
       "name": "Red Bull Home Ground 2026",
       "url": "https://www.vlr.gg/event/matches/3121/red-bull-home-ground-2026/?series_id=6014",
-      "active": true
+      "active": true,
+      "stage": "off_season"
+    },
+    {
+      "name": "Radiant International Invitational 2026",
+      "url": "https://www.vlr.gg/event/matches/3251/radiant-international-invitational-2026/?series_id=6203",
+      "active": true,
+      "stage": "off_season"
     },
     {
       "name": "VCT 2027: Pacific Kickoff - Korea Qualifier (Open Day 1)",

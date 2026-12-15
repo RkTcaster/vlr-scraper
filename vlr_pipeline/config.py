@@ -4,6 +4,8 @@ import os
 import re
 from datetime import date, datetime, timedelta, timezone
 
+from vlr_pipeline.lookups import region_name
+
 logger = logging.getLogger(__name__)
 
 # credenciales locales (gitignoreado). VLR_ENV_FILE lo pisa; vacio = no leer nada (lo usan los tests)
@@ -30,6 +32,25 @@ DEFAULT_MATCH_FORMAT = "full"
 # despues, aunque siga con "active": true. El margen cubre la corrida posterior a la final, los
 # partidos que vlr cierra tarde y los 3 reintentos de un match con error (uno por corrida).
 END_DATE_GRACE_DAYS = 3
+
+# "stage" (opcional) de un evento: marca explicita que pisa el stage deducido del nombre en
+# table_tournament (tables.tournament_hierarchy). Hoy solo off_season, para los eventos fuera del
+# circuito VCT (handoff/VLR_SCRAPER_OFF_SEASON.md): nunca se deduce de "no coincide con nada".
+EVENT_STAGES = ("off_season",)
+# "region" (opcional): pisa la region deducida del nombre (region_by_id cae en global si el nombre
+# no dice la region, como en un offseason regional). Valores = lookups.region_name.
+EVENT_REGIONS = tuple(region_name)
+
+
+def validate_overrides(event, path=DEFAULT_EVENTS_FILE):
+    """stage y region opcionales de un evento, que terminan en table_tournament."""
+    name = event.get("name", event.get("url"))
+    for key, options in (("stage", EVENT_STAGES), ("region", EVENT_REGIONS)):
+        value = event.get(key)
+        if value is not None and value not in options:
+            raise ValueError(
+                f"{key} invalido en {path} para {name}: {value!r} (opciones: {', '.join(options)})"
+            )
 
 
 def validate_slots(event, path=DEFAULT_EVENTS_FILE):
@@ -86,7 +107,7 @@ def is_active(event, today=None):
 
 
 def load_events(path=DEFAULT_EVENTS_FILE, only_active=True, today=None):
-    """Lee events.json y devuelve la lista de eventos (dicts con name/url/active/format).
+    """Lee events.json y devuelve la lista de eventos (dicts con name/url/active/format y los opcionales).
 
     Con only_active, solo los que is_active da por vigentes (active y end_date + margen sin vencer).
     """
@@ -102,6 +123,7 @@ def load_events(path=DEFAULT_EVENTS_FILE, only_active=True, today=None):
                 f"{event['format']!r} (opciones: {', '.join(MATCH_FORMATS)})"
             )
         validate_slots(event, path)
+        validate_overrides(event, path)
         parse_end_date(event, path)
     if only_active:
         expired = [event for event in events if event.get("active") and not is_active(event, today)]

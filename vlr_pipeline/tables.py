@@ -167,12 +167,14 @@ STAGE_PATTERNS = [
 ]
 
 
-def tournament_hierarchy(tour_id):
+def tournament_hierarchy(tour_id, stage=None):
     """(year, stage, subregion) del torneo para el filtro de rviewer.
 
     year es la temporada del nombre (los qualifiers del Kickoff 2027 se juegan en 2026),
     stage uno de STAGE_PATTERNS o None, subregion solo en qualifiers. Ver
-    handoff/VLR_SCRAPER_TOURNAMENT_HIERARCHY.md.
+    handoff/VLR_SCRAPER_TOURNAMENT_HIERARCHY.md. Un stage explicito (el "stage" del evento en
+    events.json, como off_season) pisa a STAGE_PATTERNS: un offseason con "masters" en el nombre
+    no es masters.
     """
     # tour_id llega en forma html ("tÃ¼rkiye"): lower() sobre eso rompe los bytes y la subregion no
     # se encontraba en subregion_names, que tiene texto real. La subregion vuelve en forma html
@@ -187,7 +189,8 @@ def tournament_hierarchy(tour_id):
     if year is None:
         logger.warning(f"tournament {tour_id}: sin year en el nombre")
 
-    stage = next((stage for stage, pattern in STAGE_PATTERNS if re.search(pattern, name)), None)
+    if stage is None:
+        stage = next((stage for stage, pattern in STAGE_PATTERNS if re.search(pattern, name)), None)
     if stage is None:
         logger.warning(f"tournament {tour_id}: stage desconocido (va null, avisar a rviewer)")
 
@@ -514,8 +517,43 @@ def drop_unplayed_maps(df, df_maps_id, table):
     return df[~unplayed]
 
 
-def build_region_tournament(csv_dir="csv", tables_dir="tables"):
-    """table_region.csv y table_tournament.csv."""
+def event_overrides(events_file=DEFAULT_EVENTS_FILE):
+    """event_key del tour_id -> {"stage": ..., "reg_id": ...} de los eventos de events.json que
+    marcan "stage" y/o "region" a mano (offseason). Se leen todos, activos o no: la marca tiene que
+    seguir saliendo cuando el evento termina, porque el upsert pisa tournament con el csv.
+
+    Varios eventos pueden dar el mismo tour_id (dias de un open con distinto series_id): si se
+    contradicen gana el primero, con un warning.
+    """
+    if not events_file or not os.path.exists(events_file):
+        return {}
+    reg_by_name = dict(zip(region_name, region_id))
+    overrides = {}
+    for event in load_events(events_file, only_active=False):
+        values = {}
+        if event.get("stage") is not None:
+            values["stage"] = event["stage"]
+        if event.get("region") is not None:
+            values["reg_id"] = reg_by_name[event["region"]]
+        slug = event_slug(event.get("url"))
+        if not values or not slug:
+            continue
+        current = overrides.setdefault(event_key(slug), {})
+        for column, value in values.items():
+            if current.setdefault(column, value) != value:
+                logger.warning(
+                    f"events.json: {event.get('name', slug)} marca {column}={value!r} pero otro evento "
+                    f"del mismo torneo dice {current[column]!r}; queda {current[column]!r}"
+                )
+    return overrides
+
+
+def build_region_tournament(csv_dir="csv", tables_dir="tables", events_file=DEFAULT_EVENTS_FILE):
+    """table_region.csv y table_tournament.csv.
+
+    stage y reg_id salen del nombre del torneo, salvo que su evento en events.json los marque a
+    mano ("stage": "off_season", "region": "emea"; ver event_overrides).
+    """
     region_data = {"region": region_name, "reg_id": region_id}
 
     df_region = pd.DataFrame(data=region_data)
@@ -535,6 +573,12 @@ def build_region_tournament(csv_dir="csv", tables_dir="tables"):
 
     df_tournaments = df_tournaments.drop(["tournament_name"], axis=1)
 
+    overrides = event_overrides(events_file)
+    tour_overrides = df_tournaments["tour_id"].apply(lambda tour_id: overrides.get(event_key(tour_id), {}))
+    df_tournaments["reg_id"] = [
+        override.get("reg_id", reg_id) for override, reg_id in zip(tour_overrides, df_tournaments["reg_id"])
+    ]
+
     # full / reduced (sin draft) / mixed, desde los matches ok del torneo en scrape_log
     df_formats = load_match_formats(csv_dir)
     formats_by_tour = df_formats.groupby("tournament")["match_format"].apply(tournament_format)
@@ -545,7 +589,10 @@ def build_region_tournament(csv_dir="csv", tables_dir="tables"):
     # filtro Año -> Region -> Subregion -> Torneo de rviewer. Este csv es el unico dueño de las
     # tres columnas: el upsert pisa lo cargado a mano en Supabase, asi que tienen que venir
     # siempre calculadas (vacio = NULL, ver upload.EMPTY_AS_NULL)
-    hierarchy = df_tournaments["tour_id"].apply(tournament_hierarchy)
+    hierarchy = [
+        tournament_hierarchy(tour_id, override.get("stage"))
+        for tour_id, override in zip(df_tournaments["tour_id"], tour_overrides)
+    ]
     df_tournaments["year"] = pd.array([h[0] for h in hierarchy], dtype="Int64")
     df_tournaments["stage"] = [h[1] for h in hierarchy]
     df_tournaments["subregion"] = [h[2] for h in hierarchy]
@@ -872,7 +919,12 @@ def build_player_performance(df_maps_id, df_player_keys=None, csv_dir="csv", tab
 
 
 def build_player_stats(df_maps_id, csv_dir="csv", tables_dir="tables"):
-    """table_player_stats.csv. Los astype(int) fallan si hay NaN (ej. datos faltantes de China)."""
+    """table_player_stats.csv.
+
+    Las stats que vlr no muestra quedan vacias (NaN), no en 0: los eventos de China (Radiant
+    International Invitational 2026) no traen rating, KAST, HS% ni el split T/CT. Por eso las
+    columnas enteras son Int64 (entero con nulos) y no int, que fallaba con NaN.
+    """
     df_player_stats = concat_csv_from_different_folders(folder=csv_dir, prefix="player_stats")
 
     df_filter_map = df_player_stats["map"] != "all"
@@ -895,33 +947,33 @@ def build_player_stats(df_maps_id, csv_dir="csv", tables_dir="tables"):
 
     df_player_stats_types = df_player_stats.astype(
         {
-            "acsBoth": int,
-            "acsT": int,
-            "acsCT": int,
-            "killsBoth": int,
-            "killsT": int,
-            "killsCT": int,
-            "deadBoth": int,
-            "deadT": int,
-            "deadCT": int,
-            "assistsBoth": int,
-            "assistsT": int,
-            "assistsCT": int,
-            "k-dBoth": int,
-            "k-dT": int,
-            "k-dCT": int,
-            "adrBoth": int,
-            "adrT": int,
-            "adrCT": int,
-            "fkBoth": int,
-            "fkT": int,
-            "fkCT": int,
-            "fdBoth": int,
-            "fdT": int,
-            "fdCT": int,
-            "fk-fdBoth": int,
-            "fk-fdT": int,
-            "fk-fdCT": int,
+            "acsBoth": "Int64",
+            "acsT": "Int64",
+            "acsCT": "Int64",
+            "killsBoth": "Int64",
+            "killsT": "Int64",
+            "killsCT": "Int64",
+            "deadBoth": "Int64",
+            "deadT": "Int64",
+            "deadCT": "Int64",
+            "assistsBoth": "Int64",
+            "assistsT": "Int64",
+            "assistsCT": "Int64",
+            "k-dBoth": "Int64",
+            "k-dT": "Int64",
+            "k-dCT": "Int64",
+            "adrBoth": "Int64",
+            "adrT": "Int64",
+            "adrCT": "Int64",
+            "fkBoth": "Int64",
+            "fkT": "Int64",
+            "fkCT": "Int64",
+            "fdBoth": "Int64",
+            "fdT": "Int64",
+            "fdCT": "Int64",
+            "fk-fdBoth": "Int64",
+            "fk-fdT": "Int64",
+            "fk-fdCT": "Int64",
         }
     )
 
@@ -1738,7 +1790,7 @@ def build_all(csv_dir="csv", tables_dir="tables", events_file=DEFAULT_EVENTS_FIL
     os.makedirs(tables_dir, exist_ok=True)
 
     logger.info("building table_region / table_tournament")
-    df_region, df_tournaments = build_region_tournament(csv_dir, tables_dir)
+    df_region, df_tournaments = build_region_tournament(csv_dir, tables_dir, events_file)
 
     logger.info("building table_teams")
     df_team = build_teams(csv_dir, tables_dir, df_tournaments)

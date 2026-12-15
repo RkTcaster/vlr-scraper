@@ -88,8 +88,11 @@ FILES_TO_UPLOAD = [
 # tablas con columnas numericas que pueden venir vacias (p.ej. un slot sin jugador en round_buy):
 # "" no es un integer valido en Postgres, asi que se manda NULL. tournament: stage / subregion
 # null (liga, internacionales, etapa desconocida) tienen que llegar NULL, no "". teams: subregion
-# vacia = NULL (antes habia "" cargados a mano)
-EMPTY_AS_NULL = {"round_buy", "round_events", "round_summary", "tournament", "tournament_slots", "teams"}
+# vacia = NULL (antes habia "" cargados a mano). player_stats: stats que vlr no muestra (rating, KAST,
+# HS% y split T/CT de los eventos de China) van NULL, no 0
+EMPTY_AS_NULL = {
+    "round_buy", "round_events", "round_summary", "tournament", "tournament_slots", "teams", "player_stats",
+}
 
 
 def has_credentials():

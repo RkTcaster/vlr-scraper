@@ -1,7 +1,7 @@
 # Roadmap
 
 Estado del pipeline vlr.gg → `csv/` → `tables/` → Supabase → rktdata.ar.
-Última actualización: 2026-12-06.
+Última actualización: 2026-12-14.
 
 ## Hecho
 
@@ -362,6 +362,17 @@ Estado del pipeline vlr.gg → `csv/` → `tables/` → Supabase → rktdata.ar.
   performance y economy), con warning. 794846 re-scrapeado con 2 mapas; `tests/test_repeated_maps.py`.
 - [ ] Si vlr carga el mapa 3 real de 794846, forzar re-scrape.
 - Subregión `Japan` agregada a `lookups.subregion_names` (rviewer ya usa `Japan` para equipos).
+
+### 2026-12-14: torneos offseason (`stage = 'off_season'`)
+- Pedido de rviewer (`handoff/VLR_SCRAPER_OFF_SEASON.md`): rviewer deja de tratar como offseason a todo torneo
+  sin `stage`. Los eventos de `events.json` aceptan `"stage": "off_season"` y `"region"` (opcionales, validados
+  en `config.load_events`); `tables.event_overrides` los aplica al `tour_id` y pisan lo deducido del nombre.
+- `red_bull_home_ground_2026` marcado (`reg_4`, 2026, `off_season`). Tests en `tests/test_tournament_hierarchy.py`.
+- `radiant_international_invitational_2026` (offseason, se juega en China): vlr solo trae el overview, sin
+  performance/economy/logs ni rating/KAST/HS%/split T/CT, y los Bo1 sin draft. Las celdas vacías de
+  `player_stats_` pasan a ser vacías (NULL en Supabase) en vez de 0 (`parsers.MISSING_STAT`,
+  `tests/test_missing_stats.py`); `player_stats` entra a `upload.EMPTY_AS_NULL`.
+- [ ] Verificar que las columnas de stats de `player_stats` en Supabase acepten NULL (no hay DDL en `sql/`).
 
 ## Pendiente
 

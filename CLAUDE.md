@@ -213,6 +213,16 @@ and compares with `tests/fixtures/expected/`; `test_lookups.py` fails when `csv/
   subregion), like Americas' separate "Qualifier Playoffs" events. `CLOSED_STAGES` holds the stage names.
   `process_match` also purges the match from the open's folder (`purge_open_folder`), so re-scraping a match
   saved under the open moves it.
+- **Off-season events (2026-12-14, rviewer's request)** — an event may carry `"stage": "off_season"`
+  (`config.EVENT_STAGES`) and `"region": "<lookups.region_name>"`; `tables.event_overrides` matches them to the
+  `tour_id` by `event_key` (all events, active or not) and they override `STAGE_PATTERNS` / `region_by_id` in
+  `table_tournament`. Never inferred from "no pattern matched": rviewer reads a null stage as an unclassified
+  circuit event. Keep finished events in `events.json`, or the next upsert nulls the stage.
+- **Incomplete stats (China events, 2026-12-14)** — vlr shows events played in China (Radiant International
+  Invitational 2026) with the overview only: no performance/economy/logs, no rating/KAST/HS% and no T/CT split,
+  and Bo1s without draft note. `get_player_stats` writes a stat vlr leaves empty as `MISSING_STAT` (None, an
+  empty cell; it used to be 0.0, which polluted averages), `build_player_stats` casts ints as nullable `Int64`,
+  and `player_stats` is in `upload.EMPTY_AS_NULL`. Rows scraped before 2026-12-14 keep their 0s.
 - **Event end date** — an event may carry `"end_date": "YYYY-MM-DD"`; `config.load_events(only_active=True)` drops it
   once today (UTC) is past `end_date + END_DATE_GRACE_DAYS` (3), even with `"active": true` (`is_active`).
   `events.json` is never rewritten (the bot only commits `csv/`).

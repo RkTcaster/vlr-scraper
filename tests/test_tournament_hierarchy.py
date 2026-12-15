@@ -71,3 +71,55 @@ def test_unknown_stage_and_subregion_warn(caplog):
     assert tournament_hierarchy("vct_2027_pacific_kickoff_-_southeast_asia_qualifier_1")[2] == "Southeast Asia"
     assert "stage desconocido" in caplog.text
     assert "subregion nueva" in caplog.text
+
+
+def test_explicit_stage_wins_over_patterns(caplog):
+    """Un offseason se marca a mano (handoff/VLR_SCRAPER_OFF_SEASON.md) y pisa a STAGE_PATTERNS."""
+    assert tournament_hierarchy("red_bull_home_ground_2026", "off_season") == (2026, "off_season", None)
+    assert tournament_hierarchy("spike_masters_invitational_2026", "off_season") == (2026, "off_season", None)
+    assert "stage desconocido" not in caplog.text
+
+
+def test_off_season_reaches_table_tournament(tmp_path, caplog):
+    import json
+
+    from vlr_pipeline.tables import build_region_tournament
+
+    url = "https://www.vlr.gg/event/matches/{id}/{slug}/?series_id={series}"
+    events = [
+        {"name": "RB", "url": url.format(id=3121, slug="red-bull-home-ground-2026", series=6014),
+         "active": False, "stage": "off_season"},
+        {"name": "Regional", "url": url.format(id=9, slug="some-cup-2026", series="all"),
+         "active": True, "stage": "off_season", "region": "emea"},
+        {"name": "Regional 2", "url": url.format(id=9, slug="some-cup-2026", series=1),
+         "active": True, "region": "pacific"},  # contradice al anterior: queda emea
+    ]
+    events_file = tmp_path / "events.json"
+    events_file.write_text(json.dumps({"events": events}), encoding="utf-8")
+    csv_dir = tmp_path / "csv"
+    for folder in ("red_bull_home_ground_2026", "some_cup_2026", "vct_2026_emea_stage_1"):
+        (csv_dir / folder).mkdir(parents=True)
+    tables_dir = tmp_path / "tables"
+    tables_dir.mkdir()
+
+    _, df = build_region_tournament(str(csv_dir), str(tables_dir), str(events_file))
+    rows = df.set_index("tour_id")[["reg_id", "stage", "subregion"]].to_dict("index")
+    assert rows["red_bull_home_ground_2026"] == {"reg_id": "reg_4", "stage": "off_season", "subregion": None}
+    assert rows["some_cup_2026"] == {"reg_id": "reg_1", "stage": "off_season", "subregion": None}
+    assert rows["vct_2026_emea_stage_1"] == {"reg_id": "reg_1", "stage": "stage_1", "subregion": None}
+    assert "queda 'reg_1'" in caplog.text
+
+
+@pytest.mark.parametrize("extra, message", [
+    ({"stage": "masters"}, "stage invalido"),
+    ({"region": "reg_1"}, "region invalido"),
+])
+def test_invalid_overrides_fail_on_load(tmp_path, extra, message):
+    import json
+
+    from vlr_pipeline.config import load_events
+
+    path = tmp_path / "events.json"
+    path.write_text(json.dumps({"events": [{"name": "x", "url": "u", "active": True, **extra}]}), encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        load_events(str(path))

@@ -1156,6 +1156,11 @@ def get_player_ids(soup):
     return ids
 
 
+# celda de stat que vlr deja vacia o no trae. None y no NaN: save.append_dict_rows usa csv.writer,
+# que escribe None como celda vacia (NaN saldria "nan"); vacia se lee NaN y llega NULL a Supabase
+MISSING_STAT = None
+
+
 def get_player_stats(soup, basic_match_info):
     """extract player stats from a vlr match and return a dict
 
@@ -1241,7 +1246,9 @@ def get_player_stats(soup, basic_match_info):
         # vlr pone separador de miles: ACS CT de 1,079 en un mapa de pocas rondas (787313)
         text = text.strip().replace("\xa0", "0").replace(",", "")
         if text == "":
-            return 0.0
+            # vlr no tiene el dato (eventos de China como Radiant International Invitational 2026:
+            # sin rating/KAST/HS% ni split T/CT). Vacio = NULL, no 0: un rating 0 ensucia promedios
+            return MISSING_STAT
         if text[-1] == "%":
             return float(text[:-1].replace("\xa0", "0")) / 100
         return float(text)
@@ -1250,7 +1257,7 @@ def get_player_stats(soup, basic_match_info):
         values = []
         for side in ("mod-both", "mod-t", "mod-ct"):
             span = container.find("span", class_=side)
-            values.append(parse_stat_value(span.get_text()) if span else 0.0)
+            values.append(parse_stat_value(span.get_text()) if span else MISSING_STAT)
         return values
 
     date = basic_match_info["date"]
@@ -1295,7 +1302,7 @@ def get_player_stats(soup, basic_match_info):
                 if container is not None:
                     both, t, ct = side_values(container)
                 else:
-                    both, t, ct = 0.0, 0.0, 0.0
+                    both, t, ct = MISSING_STAT, MISSING_STAT, MISSING_STAT
                 player_stats[keys[0]].append(both)
                 player_stats[keys[1]].append(t)
                 player_stats[keys[2]].append(ct)
