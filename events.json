@@ -92,12 +92,14 @@
       "name": "VCT 2027: America Kickoff - LATAM Final",
       "url": "https://www.vlr.gg/event/matches/3188/vct-2027-america-kickoff-latam-final/?series_id=all",
       "active": true,
+      "region": "americas",
       "end_date": "2026-12-16"
     },
     {
       "name": "VCT 2027: America Kickoff - Last Chance Qualifier",
       "url": "https://www.vlr.gg/event/matches/3180/vct-2027-america-kickoff-last-chance-qualifier/?series_id=all",
       "active": true,
+      "region": "americas",
       "end_date": "2026-12-18"
     },
     {
