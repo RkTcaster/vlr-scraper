@@ -203,6 +203,18 @@
   "sha256": "6ec62e05bb3793bd516fe22d340b8a306de4d62e45b52de82655fd4b5ce2e323",
   "updated_at": "2026-12-07T16:45:01+00:00"
  },
+ "vct_2027_america_kickoff_-_last_chance_qualifier/round_buy_vct_2027_america_kickoff_-_last_chance_qualifier.csv": {
+  "bytes": 402403,
+  "object": "vct_2027_america_kickoff_-_last_chance_qualifier/round_buy_vct_2027_america_kickoff_-_last_chance_qualifier.da98ad98911e.csv.gz",
+  "sha256": "da98ad98911e843d4a1882f0780a0825c84ba407717730791220189b980ce77c",
+  "updated_at": "2026-12-18T11:06:38+00:00"
+ },
+ "vct_2027_america_kickoff_-_last_chance_qualifier/round_events_vct_2027_america_kickoff_-_last_chance_qualifier.csv": {
+  "bytes": 351478,
+  "object": "vct_2027_america_kickoff_-_last_chance_qualifier/round_events_vct_2027_america_kickoff_-_last_chance_qualifier.b5f40f849f86.csv.gz",
+  "sha256": "b5f40f849f8645410f2c7e316c70e38e49726ac59a93eb224a048f91c3b39d7a",
+  "updated_at": "2026-12-18T11:06:39+00:00"
+ },
  "vct_2027_america_kickoff_-_latam_final/round_buy_vct_2027_america_kickoff_-_latam_final.csv": {
   "bytes": 149736,
   "object": "vct_2027_america_kickoff_-_latam_final/round_buy_vct_2027_america_kickoff_-_latam_final.6834b3cf45f7.csv.gz",
@@ -408,16 +420,16 @@
   "updated_at": "2026-12-06T14:23:45+00:00"
  },
  "vct_2027_pacific_kickoff_-_last_chance/round_buy_vct_2027_pacific_kickoff_-_last_chance.csv": {
-  "bytes": 95720,
-  "object": "vct_2027_pacific_kickoff_-_last_chance/round_buy_vct_2027_pacific_kickoff_-_last_chance.28b84aa3018d.csv.gz",
-  "sha256": "28b84aa3018d3f74797d3dac2acdb7287cd80932319ee3b0480794552107b4a4",
-  "updated_at": "2026-12-17T11:39:08+00:00"
+  "bytes": 362723,
+  "object": "vct_2027_pacific_kickoff_-_last_chance/round_buy_vct_2027_pacific_kickoff_-_last_chance.76e3111058b7.csv.gz",
+  "sha256": "76e3111058b71dfe7bd02d241bb9c8857cd19e702f030ccb3abcdd7d481748cf",
+  "updated_at": "2026-12-18T11:06:39+00:00"
  },
  "vct_2027_pacific_kickoff_-_last_chance/round_events_vct_2027_pacific_kickoff_-_last_chance.csv": {
-  "bytes": 83143,
-  "object": "vct_2027_pacific_kickoff_-_last_chance/round_events_vct_2027_pacific_kickoff_-_last_chance.d3eae087e78f.csv.gz",
-  "sha256": "d3eae087e78fbf77941b78453e9f6497f6b9b6e78b6c08565342f1dbc8000531",
-  "updated_at": "2026-12-17T11:39:08+00:00"
+  "bytes": 317997,
+  "object": "vct_2027_pacific_kickoff_-_last_chance/round_events_vct_2027_pacific_kickoff_-_last_chance.100c29e51354.csv.gz",
+  "sha256": "100c29e5135495d6cf4a9b10d71a41e2440acefc9530d00d941d784ce78e2185",
+  "updated_at": "2026-12-18T11:06:39+00:00"
  },
  "vct_2027_pacific_kickoff_-_oceania_qualifier/round_buy_vct_2027_pacific_kickoff_-_oceania_qualifier.csv": {
   "bytes": 5532268,
