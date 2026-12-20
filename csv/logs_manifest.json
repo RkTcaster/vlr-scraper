@@ -23,17 +23,29 @@
   "sha256": "6881dd6d6c980283440ed96bfaf71caef89f010688b7ca8f4c7c677f39d7f4fc",
   "updated_at": "2026-11-15T11:58:37+00:00"
  },
+ "gwangju_esports_series_asia_2026/round_buy_gwangju_esports_series_asia_2026.csv": {
+  "bytes": 512334,
+  "object": "gwangju_esports_series_asia_2026/round_buy_gwangju_esports_series_asia_2026.2577639b08d7.csv.gz",
+  "sha256": "2577639b08d7f0a669ed89dc3df314dbd0e72b002b327d5b48da8628270c9e10",
+  "updated_at": "2026-12-20T10:44:32+00:00"
+ },
+ "gwangju_esports_series_asia_2026/round_events_gwangju_esports_series_asia_2026.csv": {
+  "bytes": 447748,
+  "object": "gwangju_esports_series_asia_2026/round_events_gwangju_esports_series_asia_2026.e622ddf76446.csv.gz",
+  "sha256": "e622ddf764460e45cbf3e5d0755f79deb7dc2e4c0e39fb4c256e2b65fe78dd46",
+  "updated_at": "2026-12-20T10:44:32+00:00"
+ },
  "project_blender_2026/round_buy_project_blender_2026.csv": {
-  "bytes": 328199,
-  "object": "project_blender_2026/round_buy_project_blender_2026.1e967ab55ad4.csv.gz",
-  "sha256": "1e967ab55ad4800fd0f01143505b52f6bd9d8025ccc5e62047e3ba323c6bcdb7",
-  "updated_at": "2026-12-19T10:38:58+00:00"
+  "bytes": 528199,
+  "object": "project_blender_2026/round_buy_project_blender_2026.8b46b4a2e07d.csv.gz",
+  "sha256": "8b46b4a2e07d7b47a4a4435f5de1f35855d8144cbc87f32f108dfc4fcb4d2a77",
+  "updated_at": "2026-12-20T10:44:32+00:00"
  },
  "project_blender_2026/round_events_project_blender_2026.csv": {
-  "bytes": 285916,
-  "object": "project_blender_2026/round_events_project_blender_2026.7de5a6d08001.csv.gz",
-  "sha256": "7de5a6d08001497f86bf1dca79f32575f324d47e1ea917b009d1159ba1b3b8ee",
-  "updated_at": "2026-12-19T10:38:58+00:00"
+  "bytes": 460952,
+  "object": "project_blender_2026/round_events_project_blender_2026.95262e5eb7c8.csv.gz",
+  "sha256": "95262e5eb7c81c0d37252de9fd49670216f7eec6e40054a3b81dcefd4cb566d4",
+  "updated_at": "2026-12-20T10:44:33+00:00"
  },
  "red_bull_home_ground_2026/round_buy_red_bull_home_ground_2026.csv": {
   "bytes": 2450331,
@@ -46,6 +58,18 @@
   "object": "red_bull_home_ground_2026/round_events_red_bull_home_ground_2026.8ab8e5c630af.csv.gz",
   "sha256": "8ab8e5c630af05549007332e927b62753128603016e174676a4ffd16729d0928",
   "updated_at": "2026-12-14T22:04:27+00:00"
+ },
+ "sen_city_classic_2026/round_buy_sen_city_classic_2026.csv": {
+  "bytes": 610027,
+  "object": "sen_city_classic_2026/round_buy_sen_city_classic_2026.202583ef87ca.csv.gz",
+  "sha256": "202583ef87ca7f1e60830decf0ad14c14407175b11af9c98f961938fea4055c6",
+  "updated_at": "2026-12-20T10:44:33+00:00"
+ },
+ "sen_city_classic_2026/round_events_sen_city_classic_2026.csv": {
+  "bytes": 533972,
+  "object": "sen_city_classic_2026/round_events_sen_city_classic_2026.67074eb03fd9.csv.gz",
+  "sha256": "67074eb03fd9bead54ecfad467896dd415064a25390283fb213baff0b36c6751",
+  "updated_at": "2026-12-20T10:44:33+00:00"
  },
  "valorant_champions_2026/round_buy_valorant_champions_2026.csv": {
   "bytes": 3525286,
@@ -432,16 +456,16 @@
   "updated_at": "2026-12-06T14:23:45+00:00"
  },
  "vct_2027_pacific_kickoff_-_last_chance/round_buy_vct_2027_pacific_kickoff_-_last_chance.csv": {
-  "bytes": 475071,
-  "object": "vct_2027_pacific_kickoff_-_last_chance/round_buy_vct_2027_pacific_kickoff_-_last_chance.aca2fce7886b.csv.gz",
-  "sha256": "aca2fce7886b726755e96ea832fa5dfb2b3ae9a253ce0e848b8e0739511eb13f",
-  "updated_at": "2026-12-19T10:38:59+00:00"
+  "bytes": 759166,
+  "object": "vct_2027_pacific_kickoff_-_last_chance/round_buy_vct_2027_pacific_kickoff_-_last_chance.add061063d1b.csv.gz",
+  "sha256": "add061063d1baf4145b61e1f92ae276de76429826057bd24f44719009a514b0b",
+  "updated_at": "2026-12-20T10:44:33+00:00"
  },
  "vct_2027_pacific_kickoff_-_last_chance/round_events_vct_2027_pacific_kickoff_-_last_chance.csv": {
-  "bytes": 413013,
-  "object": "vct_2027_pacific_kickoff_-_last_chance/round_events_vct_2027_pacific_kickoff_-_last_chance.c8c2be8d410f.csv.gz",
-  "sha256": "c8c2be8d410f028806e6b89767431684c82da0bd16577b931ef133e21080d7db",
-  "updated_at": "2026-12-19T10:38:59+00:00"
+  "bytes": 654938,
+  "object": "vct_2027_pacific_kickoff_-_last_chance/round_events_vct_2027_pacific_kickoff_-_last_chance.bdcbb9961de0.csv.gz",
+  "sha256": "bdcbb9961de0155cf03141a770aaeacb132a5c8706417af29151708c884b5e25",
+  "updated_at": "2026-12-20T10:44:33+00:00"
  },
  "vct_2027_pacific_kickoff_-_oceania_qualifier/round_buy_vct_2027_pacific_kickoff_-_oceania_qualifier.csv": {
   "bytes": 5532268,
