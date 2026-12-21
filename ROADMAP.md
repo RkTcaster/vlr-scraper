@@ -374,6 +374,15 @@ Estado del pipeline vlr.gg → `csv/` → `tables/` → Supabase → rktdata.ar.
   `tests/test_missing_stats.py`); `player_stats` entra a `upload.EMPTY_AS_NULL`.
 - [ ] Verificar que las columnas de stats de `player_stats` en Supabase acepten NULL (no hay DDL en `sql/`).
 
+### 2026-12-21: `stage = 'final_qualifier'` (Last Chance, LATAM Final)
+- Pedido de rviewer (`handoff/VLR_SCRAPER_FINAL_QUALIFIER.md`): las etapas que siguen a los closed y juntan
+  varias subregiones dejan de ser `closed_qualifier`. `tables.STAGE_PATTERNS` marca `MULTI_SUBREGION_STAGES`
+  (`last chance` / `latam final` en el nombre) como `final_qualifier`, sin `subregion`.
+- Cambian 3 torneos: `vct_2027_america_kickoff_-_last_chance_qualifier`, `vct_2027_america_kickoff_-_latam_final`,
+  `vct_2027_pacific_kickoff_-_last_chance`. `tour_id` no cambia: sin huérfanas.
+  `tournament` es dimensión (se sube completa en cada upload): no hace falta `--full`.
+- [ ] Merge a `main` (o `upload` local) y respuesta a rviewer (`handoff/RVIEWER_FINAL_QUALIFIER_RESPUESTA.md`).
+
 ## Pendiente
 
 ### dbt: capa analítica encima de `tables/` (2026-11-16)

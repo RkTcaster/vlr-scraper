@@ -126,10 +126,11 @@ def test_invalid_overrides_fail_on_load(tmp_path, extra, message):
 
 
 @pytest.mark.parametrize("tour_id, expected", [
-    # 2026-12-15: etapas finales hacia el Kickoff 2027, juntan subregiones (sin subregion) y no son kickoff
-    ("vct_2027_america_kickoff_-_latam_final", (2027, "closed_qualifier", None)),
-    ("vct_2027_america_kickoff_-_last_chance_qualifier", (2027, "closed_qualifier", None)),
-    ("vct_2027_pacific_kickoff_-_last_chance", (2027, "closed_qualifier", None)),
+    # 2026-12-15: etapas finales hacia el Kickoff 2027, juntan subregiones (sin subregion) y no son kickoff.
+    # 2026-12-21: stage propio, final_qualifier (rviewer, handoff/VLR_SCRAPER_FINAL_QUALIFIER.md)
+    ("vct_2027_america_kickoff_-_latam_final", (2027, "final_qualifier", None)),
+    ("vct_2027_america_kickoff_-_last_chance_qualifier", (2027, "final_qualifier", None)),
+    ("vct_2027_pacific_kickoff_-_last_chance", (2027, "final_qualifier", None)),
     ("vct_2027_pacific_kickoff_-_sea_qualifier_playoffs", (2027, "closed_qualifier", "Southeast Asia")),
     ("vct_2027_pacific_kickoff_-_thailand_qualifier_2", (2027, "open_qualifier", "Thailand")),
 ])
