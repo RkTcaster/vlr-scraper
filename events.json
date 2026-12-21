@@ -1,6 +1,30 @@
 {
   "events": [
     {
+      "name": "VCT 2027: Americas Kickoff",
+      "url": "https://www.vlr.gg/event/matches/3178/vct-2027-americas-kickoff/?series_id=all",
+      "active": true,
+      "end_date": "2027-02-08"
+    },
+    {
+      "name": "VCT 2027: EMEA Kickoff",
+      "url": "https://www.vlr.gg/event/matches/3176/vct-2027-emea-kickoff/?series_id=all",
+      "active": true,
+      "end_date": "2027-02-07"
+    },
+    {
+      "name": "VCT 2027: Pacific Kickoff",
+      "url": "https://www.vlr.gg/event/matches/3181/vct-2027-pacific-kickoff/?series_id=all",
+      "active": true,
+      "end_date": "2027-01-31"
+    },
+    {
+      "name": "VCT 2027: China Kickoff",
+      "url": "https://www.vlr.gg/event/matches/3182/vct-2027-china-kickoff/?series_id=all",
+      "active": true,
+      "end_date": "2027-01-31"
+    },
+    {
       "name": "Red Bull Home Ground 2026",
       "url": "https://www.vlr.gg/event/matches/3121/red-bull-home-ground-2026/?series_id=6014",
       "active": true,

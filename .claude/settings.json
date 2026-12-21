@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(.env.local)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git push *)"
+    ],
+    "ask": [
+      "Bash(* vlr_pipeline upload*)",
+      "Bash(* vlr_pipeline * upload*)",
+      "Bash(* vlr_pipeline all*)",
+      "Bash(* vlr_pipeline * all*)",
+      "Bash(* vlr_pipeline logs push*)",
+      "Bash(* vlr_pipeline * logs push*)",
+      "Bash(* vlr_pipeline logs prune*)",
+      "Bash(* vlr_pipeline * logs prune*)",
+      "Bash(* vlr_pipeline logs init*)",
+      "Bash(* vlr_pipeline * logs init*)",
+      "PowerShell(* vlr_pipeline upload*)",
+      "PowerShell(* vlr_pipeline * upload*)",
+      "PowerShell(* vlr_pipeline all*)",
+      "PowerShell(* vlr_pipeline * all*)",
+      "PowerShell(* vlr_pipeline logs push*)",
+      "PowerShell(* vlr_pipeline * logs push*)",
+      "PowerShell(* vlr_pipeline logs prune*)",
+      "PowerShell(* vlr_pipeline * logs prune*)",
+      "PowerShell(* vlr_pipeline logs init*)",
+      "PowerShell(* vlr_pipeline * logs init*)"
+    ]
+  }
+}

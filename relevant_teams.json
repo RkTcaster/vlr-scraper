@@ -1,17 +1,9 @@
 {
-  "target": "VCT 2027 Kickoffs (Americas / EMEA / Pacific): equipos del Kickoff y los que todavia pelean cupo (LATAM Final y Last Chance)",
+  "target": "VCT 2027 Kickoffs (Americas / EMEA / Pacific / China): los 48 equipos",
   "groups": [
     {
       "name": "AMERICAS KICKOFF",
       "event": "https://www.vlr.gg/event/3178/vct-2027-americas-kickoff"
-    },
-    {
-      "name": "AMERICAS LATAM FINAL",
-      "event": "https://www.vlr.gg/event/3188/vct-2027-america-kickoff-latam-final"
-    },
-    {
-      "name": "AMERICAS LAST CHANCE",
-      "event": "https://www.vlr.gg/event/3180/vct-2027-america-kickoff-last-chance-qualifier"
     },
     {
       "name": "EMEA KICKOFF",
@@ -22,8 +14,23 @@
       "event": "https://www.vlr.gg/event/3181/vct-2027-pacific-kickoff"
     },
     {
+      "name": "CHINA KICKOFF",
+      "event": "https://www.vlr.gg/event/3182/vct-2027-china-kickoff"
+    },
+    {
+      "name": "AMERICAS LATAM FINAL",
+      "event": "https://www.vlr.gg/event/3188/vct-2027-america-kickoff-latam-final",
+      "active": false
+    },
+    {
+      "name": "AMERICAS LAST CHANCE",
+      "event": "https://www.vlr.gg/event/3180/vct-2027-america-kickoff-last-chance-qualifier",
+      "active": false
+    },
+    {
       "name": "PACIFIC LAST CHANCE",
-      "event": "https://www.vlr.gg/event/3236/vct-2027-pacific-kickoff-last-chance"
+      "event": "https://www.vlr.gg/event/3236/vct-2027-pacific-kickoff-last-chance",
+      "active": false
     }
   ]
 }
